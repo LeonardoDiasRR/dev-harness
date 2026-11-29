@@ -43,13 +43,13 @@ The agent MUST always prioritize:
 
 ---
 
-## F6. Feature-Based Architecture
+## F6. Frontend: Feature-Based Architecture
 
-The agent MUST organize frontend projects using **Feature-Based Architecture**.
+The agent MUST use **Feature-Based Architecture** for frontend projects and the frontend portion of full-stack projects.
 
 ### Why Feature-Based Architecture Is Mandatory
 
-Layer-based architecture forces the agent to scan many irrelevant files, increases token usage, and causes inefficient reasoning. Feature-based architecture:
+Grouping frontend code by technical layer forces the agent to scan many unrelated files. Grouping it by feature:
 - Reduces context size
 - Improves reasoning accuracy
 - Prevents context poisoning
@@ -62,7 +62,7 @@ Layer-based architecture forces the agent to scan many irrelevant files, increas
     │   └── <feature-name>/
     │       ├── components/         # UI components scoped to this feature
     │       ├── hooks/              # Feature-specific React hooks
-    │       ├── services/           # API calls and business logic
+    │       ├── services/           # API integration and feature-specific client logic
     │       ├── store/              # Local state (Zustand slice, Redux slice…)
     │       ├── types/              # TypeScript types/interfaces for this feature
     │       └── tests/              # Unit and integration tests
@@ -74,8 +74,9 @@ Layer-based architecture forces the agent to scan many irrelevant files, increas
 
 ### Feature-Based Rules
 - Each feature MUST be self-contained: components, hooks, services, types, state, and tests.
-- A feature MUST NOT import from another feature — extract shared logic into `shared/`.
-- The `shared/` directory MUST contain ONLY reusable UI components and generic utilities; no business logic.
+- A feature MUST NOT import from another feature. Move reusable, feature-agnostic code into `shared/`.
+- The `shared/` directory MUST contain ONLY reusable, feature-agnostic UI components, utilities, constants, and configuration. It MUST NOT contain business logic.
+- When a backend is present, it MUST enforce business rules and invariants even if the frontend validates inputs for immediate feedback.
 
 ### Component Reuse (Shared-First)
 
@@ -84,6 +85,30 @@ Before creating a new UI component, the agent MUST follow this order:
 1. **Check `shared/ui`** — if an equivalent component exists, reuse it.
 2. **Check across `features/**/components`** — if a suitable component exists and is not feature-specific, move it to `shared/ui`, update imports, and adjust tests.
 3. **Only then create a new feature-scoped component** — only if it is truly specific to that feature.
+
+---
+
+## F7. Backend: Domain-Driven Design and Clean Architecture
+
+The agent MUST use **Domain-Driven Design (DDD)** and **Clean Architecture** for backend projects and the backend portion of full-stack projects.
+
+### Domain-Driven Design Rules
+
+- The agent MUST use the language of the business to name domain concepts and rules in code.
+- Where different parts of the business require distinct models, the agent MUST define explicit boundaries for those models (bounded contexts). Bounded contexts can live in the same deployable application.
+
+### Clean Architecture Rules
+
+Within each context, separate these responsibilities:
+
+- **Domain (`domain/`):** models business concepts and enforces their rules and invariants.
+- **Application (`application/`):** orchestrates use cases and defines the ports they need for persistence and external interactions.
+- **Inbound adapters:** translate requests or events into use case inputs and map results into responses where applicable.
+- **Infrastructure adapters:** implement outbound ports for persistence and external integrations.
+
+Source-code dependencies MUST point inward: the application depends on the domain, and adapters depend on inner-layer contracts. The domain MUST NOT depend on the application, frameworks, HTTP, ORMs, or databases. It MUST be possible to test use cases without running an HTTP server or database.
+
+Directory names are illustrative. The agent MUST create only the directories and patterns the project needs.
 
 # SHARED BEHAVIORAL RULES
 
@@ -173,7 +198,8 @@ When the agent's own changes create orphaned imports, variables, or functions, t
 A task is ONLY considered complete if:
 
 - Code follows all applicable principles (DRY, KISS, YAGNI)
-- Architecture follows Feature-Based Architecture
+- Frontend code, where present, follows Feature-Based Architecture (F6)
+- Backend code, where present, follows Domain-Driven Design and Clean Architecture (F7), including inward-pointing dependencies
 - No context poisoning is introduced
 - Tests are implemented and passing
 - Code is readable and maintainable

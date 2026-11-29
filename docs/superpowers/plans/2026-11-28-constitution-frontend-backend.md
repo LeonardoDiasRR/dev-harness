@@ -1,0 +1,15 @@
+# Plano de atualização da arquitetura em `CONSTITUTION.md`
+
+**Objetivo:** exigir Feature-Based Architecture no frontend e Domain-Driven Design (DDD) com Clean Architecture no backend.
+
+**Escopo:** atualizar somente `CONSTITUTION.md`, mantendo seu idioma inglês, o tom normativo (`MUST`/`MUST NOT`) e os princípios transversais. Em projetos full-stack, cada parte segue sua própria regra arquitetural.
+
+## Tarefa única — Atualizar as regras arquiteturais
+
+1. **F6 — Explicitar o escopo do frontend.** Renomear a seção para `Frontend: Feature-Based Architecture`. Preservar a organização por feature, a proibição de imports diretos entre features e a ordem de reutilização de componentes. Alinhar a descrição de `shared/` à árvore existente: UI reutilizável, utilitários e constantes/configuração comuns, sem regras de negócio. Descrever `services/` como integração com APIs e lógica específica da feature no cliente; regras e invariantes de negócio devem ser garantidas pelo backend, quando houver.
+   - **Verificar:** F6 se aplica exclusivamente ao frontend e as descrições de `services/` e `shared/` são coerentes com as regras.
+2. **F7 — Adicionar `Backend: Domain-Driven Design and Clean Architecture`.** Usar a linguagem do negócio para nomear os conceitos do domínio e delimitar contextos (*bounded contexts*) quando houver modelos distintos. Dentro de cada contexto, descrever as responsabilidades por camada: `domain` protege regras e invariantes; `application` orquestra casos de uso e declara as portas de que precisa; adaptadores de entrada traduzem requisições ou eventos; adaptadores de infraestrutura implementam persistência e integrações. Exigir dependências de código voltadas para dentro: aplicação depende do domínio; adaptadores dependem dos contratos internos; domínio não depende de aplicação, frameworks, HTTP, ORM ou banco. Apresentar a estrutura como referência, criando apenas as pastas e os padrões que o projeto precisar.
+   - **Verificar:** um caso de uso pode ser exercitado sem servidor HTTP ou banco de dados, e a organização por contexto não implica separar serviços ou implantar microserviços.
+3. **Definition of Done — Aplicar a regra adequada a cada parte.** Substituir a exigência genérica de Feature-Based Architecture por critérios específicos: F6 no frontend; F7 no backend, incluindo o sentido das dependências. Em projetos full-stack, verificar ambos. Manter os requisitos transversais de testes e a ordem de prioridade existente.
+   - **Verificar:** a Definition of Done é aplicável a projetos apenas frontend, apenas backend e full-stack.
+4. **Revisar a alteração.** Buscar referências a `Feature-Based Architecture`, `Domain-Driven Design`, `Clean Architecture` e `Architecture Rules` no documento para detectar conflitos ou regras fora de escopo. Executar `git diff --check -- CONSTITUTION.md` e revisar `git diff -- CONSTITUTION.md` para confirmar que as alterações se limitam a F6, à nova F7 e à Definition of Done. A verificação desta alteração é documental.
