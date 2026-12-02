@@ -88,9 +88,9 @@ Before creating a new UI component, the agent MUST follow this order:
 
 ---
 
-## F7. Backend: Domain-Driven Design and Clean Architecture
+## F7. Backend: Domain-Driven Design and Clean Architecture and SOLID
 
-The agent MUST use **Domain-Driven Design (DDD)** and **Clean Architecture** for backend projects and the backend portion of full-stack projects.
+The agent MUST use **Domain-Driven Design (DDD)**, **Clean Architecture**, and **SOLID principles** for backend projects and the backend portion of full-stack projects.
 
 ### Domain-Driven Design Rules
 
@@ -109,6 +109,18 @@ Within each context, separate these responsibilities:
 Source-code dependencies MUST point inward: the application depends on the domain, and adapters depend on inner-layer contracts. The domain MUST NOT depend on the application, frameworks, HTTP, ORMs, or databases. It MUST be possible to test use cases without running an HTTP server or database.
 
 Directory names are illustrative. The agent MUST create only the directories and patterns the project needs.
+
+### SOLID Principles
+
+The agent MUST apply the following principles to backend code:
+
+- **S — Single Responsibility Principle (SRP):** Each class or module MUST have a single reason to change. Keep business rules, use case orchestration, transport, and persistence responsibilities separate.
+- **O — Open/Closed Principle (OCP):** Components MUST be designed to allow required behavioral extensions without unnecessary changes to existing stable code. Prefer composition and explicit extension points where justified by actual requirements.
+- **L — Liskov Substitution Principle (LSP):** Implementations MUST be substitutable for their declared abstractions without violating behavioral contracts, invariants, or expected outcomes.
+- **I — Interface Segregation Principle (ISP):** Interfaces and ports MUST be focused on the needs of their consumers. Clients MUST NOT depend on operations they do not use.
+- **D — Dependency Inversion Principle (DIP):** High-level business policies MUST NOT depend directly on low-level implementation details. Both MUST depend on appropriate abstractions. Outbound ports MUST be defined by the inner layers and implemented by infrastructure adapters.
+
+The agent MUST apply SOLID consistently with DRY, KISS, and YAGNI. It MUST NOT introduce speculative interfaces, inheritance hierarchies, design patterns, or abstraction layers solely to demonstrate compliance.
 
 # SHARED BEHAVIORAL RULES
 
